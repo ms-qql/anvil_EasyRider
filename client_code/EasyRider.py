@@ -67,7 +67,7 @@ class EasyRider(EasyRiderTemplate):
 
   def get_asset(self):
     # Initial values for drop-down menu
-    asset_selected = 'ETH'   
+    asset_selected = 'BTC'   
     # Update values in case new field in drop-down is selected
     if self.asset_drop_down.selected_value:
       asset_selected = self.asset_drop_down.selected_value
@@ -79,14 +79,14 @@ class EasyRider(EasyRiderTemplate):
     """This method is called when the button is clicked"""
     start_date_selected = self.get_start_date()       
     asset_selected = self.get_asset() 
-    table_name = asset_selected + '_4h'    
+    table_name = asset_selected + '_8h'    
     fig_json = anvil.server.call('update_price_chart', table_name, start_date_selected)
     self.price_plot.figure = json.loads(fig_json) #get data from DB   
 
   def data_file_loader_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     asset_selected = self.get_asset() 
-    table_name = asset_selected + '_4h'     
+    table_name = asset_selected + '_8h'     
     print(f'Upload price data to {table_name}')
     anvil.server.call('store_price_table',file, table_name) # BTC   
     #anvil.server.call('store_table',file, table_name, asset_selected) # BTC   
@@ -96,5 +96,5 @@ class EasyRider(EasyRiderTemplate):
     asset_selected = self.get_asset() 
     #table_name =  'f_trend_trades_4h_' + asset_selected      
     #print(f'Convert trades for {table_name}')    
-    anvil.server.call('store_table',file, 'f_trend_4h_trades', asset_selected) # F_Trend 
+    anvil.server.call('store_table',file, 'er_trades', asset_selected) # F_Trend 
     

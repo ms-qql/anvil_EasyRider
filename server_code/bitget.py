@@ -204,8 +204,8 @@ class trade_bitget():
           limit_price = 0.0
           trade_direction = 'Buy' if row['trade_direction'] == 'long' else 'Sell'
           print(f"Execute Trade {user}: Market order {row['trade_direction']} {row['asset']} at current position of {row['current_pos']:.4f} and target position of {row['target_pos']:.4f} with Quantity: {batch_size}.")
-          #order_response = self.execute_trade_bitget(user= user, symbol=row['asset'], orderType='Market', side=trade_direction, orderQty=batch_size)
-          order_response = 'Test - Bitget'
+          order_response = self.execute_trade_bitget(user= user, symbol=row['asset'], orderType='Market', side=trade_direction, orderQty=batch_size)
+          #order_response = 'Test - Bitget'
           print('Execute Bitget Order', row['asset'], order_response)      
         else:
           print('Error: Wrong exchance or no market order!')
@@ -225,17 +225,23 @@ class trade_bitget():
 
     @anvil.server.callable 
     def get_asset_pos_bitget(self, user, asset):
+        asset = asset.upper()
+        asset = asset.replace('PERP', '') # Remove PERP from symbol
+        asset = asset.replace('USDT', '') # Remove USDT from symbol         
         api_data = self.read_api_key_secret_bitget(user)
         client = Client(api_data['api_key'], api_data['api_secret'], api_data['passphrase'], use_server_time=False)
+        print('Asset for Pos. Data: ', asset)
+      
         try:
           pos_data_all = client.mix_get_all_positions(productType='UMCBL')['data']          
           positions = max(len(pos_data_all), 1)
           print('Pos Data: ', pos_data_all, positions)
+          pos_size = 0.0          
           for pos_nb in range(positions):
-            pos_size = 0.0
             if asset in pos_data_all[pos_nb]['symbol']: # correct asset
-              size = float(pos_data_all[0]['total'])    
-              direction = pos_data_all[0]['holdSide']
+              print(f'Asset {asset} selected')
+              size = float(pos_data_all[pos_nb]['total'])    
+              direction = pos_data_all[pos_nb]['holdSide']
               pos_size = size if direction == 'long' else -size          
         except:
           pos_size = 0.0

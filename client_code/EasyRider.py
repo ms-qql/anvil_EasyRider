@@ -1,4 +1,4 @@
-from ._anvil_designer import f_trendTemplate
+from ._anvil_designer import EasyRiderTemplate
 from anvil import *
 import plotly.graph_objects as go
 import anvil.tables as tables
@@ -18,7 +18,7 @@ year_list_start = ['2015','2016','2017','2018','2019','2020','2021','2022','2023
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 asset_list = ['BTC','ETH','SOL','BNB']
 
-class f_trend(f_trendTemplate):
+class EasyRider(EasyRiderTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -26,7 +26,11 @@ class f_trend(f_trendTemplate):
     self.asset_drop_down.items = asset_list     
     self.start_day_drop_down.items = day_list    
     self.start_month_drop_down.items = month_list
-    self.start_year_drop_down.items = year_list_start       
+    self.start_year_drop_down.items = year_list_start   
+
+    # Not used for EasyRider (only for BTC)
+    self.label_3.visible = False
+    self.asset_drop_down.visible = False
 
   
   # -------------- Own support functions ----------------------------------  

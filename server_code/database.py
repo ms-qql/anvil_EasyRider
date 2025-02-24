@@ -19,49 +19,33 @@ from . import date_time
 
 DATABASE_URL = anvil.secrets.get_secret("BOT_DB_URL")
 
-CREATE_4H_TABLE_BTC = """CREATE TABLE IF NOT EXISTS btc_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_ETH = """CREATE TABLE IF NOT EXISTS eth_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_SOL = """CREATE TABLE IF NOT EXISTS sol_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_BNB = """CREATE TABLE IF NOT EXISTS bnb_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_GOLD = """CREATE TABLE IF NOT EXISTS gold_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_SILVER = """CREATE TABLE IF NOT EXISTS silver_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_SPY = """CREATE TABLE IF NOT EXISTS spy_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_NASDAQ = """CREATE TABLE IF NOT EXISTS nasdaq_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
-CREATE_4H_TABLE_OIL = """CREATE TABLE IF NOT EXISTS oil_4h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
+CREATE_8H_TABLE_BTC = """CREATE TABLE IF NOT EXISTS btc_8h (id SERIAL, time TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL);"""
 
-CREATE_FTREND_4H_TRADES_TABLE = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_ETH = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_eth (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_SOL = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_sol (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_BNB = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_bnb (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_GOLD = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_gold (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_SILVER = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_silver (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_SPY = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_spy (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_NASDAQ = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_nasdaq (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
-CREATE_FTREND_4H_TRADES_TABLE_OIL = """CREATE TABLE IF NOT EXISTS f_trend_4h_trades_oil (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
+CREATE_ER_8H_TRADES_TABLE = """CREATE TABLE IF NOT EXISTS er_trades (id SERIAL, time TEXT, close REAL, signal_long REAL, signal_close REAL, signal_short REAL);"""
 
-# Taken from Tradingview Bitstamp BTCUSDT 4h
+# Taken from Tradingview Bitstamp BTCUSDT 8h
 
-BASE_QUERY_SELECT_ALL_ROWS_4H = "SELECT * FROM {};"
-BASE_QUERY_SELECT_DATE_ROWS_4H = "SELECT * FROM {} WHERE (time >= %s) ORDER BY time;"
-BASE_QUERY_SELECT_LAST_X_ROWS_4H = "SELECT * FROM {} ORDER BY time DESC LIMIT "
+BASE_QUERY_SELECT_ALL_ROWS_8H = "SELECT * FROM {};"
+BASE_QUERY_SELECT_DATE_ROWS_8H = "SELECT * FROM {} WHERE (time >= %s) ORDER BY time;"
+BASE_QUERY_SELECT_LAST_X_ROWS_8H = "SELECT * FROM {} ORDER BY time DESC LIMIT "
 
-SELECT_ALL_ROWS_4H_TRADES = "SELECT * FROM f_trend_4h_trades;"
-BASE_QUERY_SELECT_ALL_ROWS_4H_TRADES = "SELECT * FROM f_trend_4h_trades_{};"
+SELECT_ALL_ROWS_8H_TRADES = "SELECT * FROM er_trades;"
+BASE_QUERY_SELECT_ALL_ROWS_8H_TRADES = "SELECT * FROM er_trades_{};"
 
-SELECT_DATE_ROWS_4H_TRADES = "SELECT * FROM f_trend_4h_trades WHERE (time >= %s) ORDER BY time;"
-BASE_QUERY_SELECT_DATE_ROWS_4H_TRADES = "SELECT * FROM f_trend_4h_trades_{} WHERE (time >= %s) ORDER BY time;"
+SELECT_DATE_ROWS_8H_TRADES = "SELECT * FROM er_trades WHERE (time >= %s) ORDER BY time;"
+BASE_QUERY_SELECT_DATE_ROWS_8H_TRADES = "SELECT * FROM er_trades_{} WHERE (time >= %s) ORDER BY time;"
 
-SELECT_LAST_X_ROWS_4H_TRADES = "SELECT * FROM f_trend_4h_trades ORDER BY time DESC LIMIT "
-BASE_QUERY_SELECT_LAST_X_ROWS_4H_TRADES = "SELECT * FROM f_trend_4h_trades_{} ORDER BY time DESC LIMIT "
+SELECT_LAST_X_ROWS_8H_TRADES = "SELECT * FROM er_trades ORDER BY time DESC LIMIT "
+BASE_QUERY_SELECT_LAST_X_ROWS_8H_TRADES = "SELECT * FROM er_trades_{} ORDER BY time DESC LIMIT "
 
 
-BASE_QUERY_ADD_ROW_4H = """INSERT INTO {} (time, open, high, low, close, volume) VALUES (%s, %s, %s, %s, %s, %s);"""
+BASE_QUERY_ADD_ROW_8H = """INSERT INTO {} (time, open, high, low, close, volume) VALUES (%s, %s, %s, %s, %s, %s);"""
 
-ADD_ROW_4H_TRADES = """INSERT INTO f_trend_4h_trades (time, close, signal_long, signal_close, signal_short) VALUES (%s, %s, %s, %s, %s);"""
-BASE_QUERY_ADD_ROW_4H_TRADES = """INSERT INTO {} (time, close, signal_long, signal_close, signal_short) VALUES (%s, %s, %s, %s, %s);"""
+ADD_ROW_8H_TRADES = """INSERT INTO er_trades (time, close, signal_long, signal_close, signal_short) VALUES (%s, %s, %s, %s, %s);"""
+BASE_QUERY_ADD_ROW_8H_TRADES = """INSERT INTO {} (time, close, signal_long, signal_close, signal_short) VALUES (%s, %s, %s, %s, %s);"""
 
 
-dict_keys_4h = ['index','time', 'open', 'high', 'low', 'close', 'volume']
+dict_keys_8h = ['index','time', 'open', 'high', 'low', 'close', 'volume']
 dict_keys_trades = ['index','time', 'close', 'signal_long', 'signal_close', 'signal_short']
                                                                         
 connection = psycopg2.connect(DATABASE_URL)
@@ -77,17 +61,9 @@ def create_tables():
     print('Table created')
     with connection:
         with connection.cursor() as cursor:
-            cursor.execute(CREATE_4H_TABLE_BTC)       
-            cursor.execute(CREATE_4H_TABLE_ETH)             
-            cursor.execute(CREATE_4H_TABLE_SOL)            
-            cursor.execute(CREATE_4H_TABLE_BNB)      
-            cursor.execute(CREATE_4H_TABLE_GOLD)            
-
-            cursor.execute(CREATE_FTREND_4H_TRADES_TABLE)                          
-            cursor.execute(CREATE_FTREND_4H_TRADES_TABLE_ETH)                      
-            cursor.execute(CREATE_FTREND_4H_TRADES_TABLE_SOL)   
-            cursor.execute(CREATE_FTREND_4H_TRADES_TABLE_BNB)                      
-            cursor.execute(CREATE_FTREND_4H_TRADES_TABLE_GOLD)                        
+            cursor.execute(CREATE_8H_TABLE_BTC)                   
+            cursor.execute(CREATE_ER_8H_TRADES_TABLE)                          
+                      
        
 
 
@@ -100,11 +76,11 @@ def get_db_command_select_price(table_name, type='select_date'):
     type = type.lower()
 
     if type == 'select_date':
-      command = BASE_QUERY_SELECT_DATE_ROWS_4H.format(table_name)
+      command = BASE_QUERY_SELECT_DATE_ROWS_8H.format(table_name)
     elif type == 'select_x':
-      command = BASE_QUERY_SELECT_LAST_X_ROWS_4H.format(table_name)
+      command = BASE_QUERY_SELECT_LAST_X_ROWS_8H.format(table_name)
     else:
-      command = BASE_QUERY_SELECT_ALL_ROWS_4H.format(table_name)
+      command = BASE_QUERY_SELECT_ALL_ROWS_8H.format(table_name)
     
     print('Command for DB query: ', command)
     return command  
@@ -116,27 +92,27 @@ def get_db_command_select_trade(table_name, type='select_date'):
     table_name = table_name.lower()
     type = type.lower()
     
-    if table_name == 'f_trend_4h_trades': # special treatment for btc (No asset name)
+    if table_name == 'er_trades': # special treatment for btc (No asset name)
       if type == 'select_date':
-        command = SELECT_DATE_ROWS_4H_TRADES
+        command = SELECT_DATE_ROWS_8H_TRADES
       elif type == 'select_x':
-        command = SELECT_LAST_X_ROWS_4H_TRADES
+        command = SELECT_LAST_X_ROWS_8H_TRADES
       else:
-        command = SELECT_ALL_ROWS_4H_TRADES
+        command = SELECT_ALL_ROWS_8H_TRADES
       return command  
       
     else:    
       try: 
-        table_name = table_name.replace('f_trend_4h_trades_', '')
+        table_name = table_name.replace('er_trades_', '')
       except:
         pass
 
       if type == 'select_date':
-        command = BASE_QUERY_SELECT_DATE_ROWS_4H_TRADES.format(table_name)
+        command = BASE_QUERY_SELECT_DATE_ROWS_8H_TRADES.format(table_name)
       elif type == 'select_x':
-        command = BASE_QUERY_SELECT_LAST_X_ROWS_4H_TRADES.format(table_name)
+        command = BASE_QUERY_SELECT_LAST_X_ROWS_8H_TRADES.format(table_name)
       else:
-        command = BASE_QUERY_SELECT_ALL_ROWS_4H_TRADES.format(table_name)
+        command = BASE_QUERY_SELECT_ALL_ROWS_8H_TRADES.format(table_name)
      
       print('Command for DB query: ', command)
       return command  
@@ -150,11 +126,11 @@ def get_db_command_add_price(table_name):
     type = type.lower()
 
     if type == 'select_date':
-      command = BASE_QUERY_SELECT_DATE_ROWS_4H.format(table_name)
+      command = BASE_QUERY_SELECT_DATE_ROWS_8H.format(table_name)
     elif type == 'select_x':
-      command = BASE_QUERY_SELECT_LAST_X_ROWS_4H.format(table_name)
+      command = BASE_QUERY_SELECT_LAST_X_ROWS_8H.format(table_name)
     else:
-      command = BASE_QUERY_SELECT_ALL_ROWS_4H.format(table_name)
+      command = BASE_QUERY_SELECT_ALL_ROWS_8H.format(table_name)
     
     print('Command for DB query: ', command)
     return command  
@@ -170,13 +146,13 @@ def read_table_from_date_cloud(table_name, start_date, type='select_date'): # co
     table_name = table_name.lower()
     with connection:
         with connection.cursor() as cursor:    
-          if 'f_trend' in table_name.lower(): # trading table
+          if 'er' in table_name.lower(): # trading table
             db_command = get_db_command_select_trade(table_name, type)             
             dict_keys_selection = dict_keys_trades  
 
           else: 
             db_command = get_db_command_select_price(table_name, type)  
-            dict_keys_selection = dict_keys_4h                                   
+            dict_keys_selection = dict_keys_8h                                   
           
           print(db_command)
           cursor.execute(db_command, (start_date,))
@@ -214,8 +190,8 @@ def resample_df(df, ts='15Min'):
   return df_resample
 
 @anvil.server.callable
-def read_df_table(name='btc_4h', start_date = '2017-01-01', ts='4H'): 
-  """ timesample ts = '5Min', '15Min', '1H', '4H', '1D' etc."""
+def read_df_table(name='btc_8h', start_date = '2017-01-01', ts='8H'): 
+  """ timesample ts = '5Min', '15Min', '1H', '8H', '1D' etc."""
   #print('Read table: ', name)
   db = read_table_from_date_cloud(name.lower(), start_date)         
   df = pd.DataFrame(db)
@@ -231,13 +207,13 @@ def read_table_last_X_cloud(table_name, number, type='select_x'): # combined que
     table_name = table_name.lower()
     with connection:
         with connection.cursor() as cursor:    
-          if 'f_trend' in table_name.lower(): # trading table
+          if 'er' in table_name.lower(): # trading table
             db_command = get_db_command_select_trade(table_name, type) + str(number) + ";"            
             dict_keys_selection = dict_keys_trades  
 
           else: 
             db_command = get_db_command_select_price(table_name, type) + str(number) + ";" 
-            dict_keys_selection = dict_keys_4h     
+            dict_keys_selection = dict_keys_8h     
 
           print(db_command)
           cursor.execute(db_command)
@@ -260,16 +236,16 @@ def read_df_ftrend_price_table(table_name, start_date):
   print('Read DF: ', table_name)
   table_name = table_name.lower()
   if 'btc' in table_name.lower(): # trading table
-    df = read_df_table(name='btc_4h', start_date = start_date, ts='4H')
-    #print('DF BTC_4h: ', df)
-    df_trades = read_df_table(name='f_trend_4h_trades', start_date = start_date, ts='4H')  
+    df = read_df_table(name='btc_8h', start_date = start_date, ts='8H')
+    #print('DF BTC_8h: ', df)
+    df_trades = read_df_table(name='er_trades', start_date = start_date, ts='8H')  
 
   else: 
-    df = read_df_table(name=table_name, start_date = start_date, ts='4H') # read price data
+    df = read_df_table(name=table_name, start_date = start_date, ts='8H') # read price data
 
-    asset = table_name.replace('_4h', '')    
-    table_name = 'f_trend_4h_trades_' + asset
-    df_trades = read_df_table(name=table_name, start_date = start_date, ts='4H') # read trade data   
+    asset = table_name.replace('_8h', '')    
+    table_name = 'er_trades_' + asset
+    df_trades = read_df_table(name=table_name, start_date = start_date, ts='8H') # read trade data   
 
   
   #print('DF Trades: ', table_name, df_trades)  
@@ -292,10 +268,10 @@ def read_df_ftrend_price_table(table_name, start_date):
 
 # add row to table
 @anvil.server.callable
-def add_row_table_4h(table_name, time, open, high, low, close, volume):
+def add_row_table_8h(table_name, time, open, high, low, close, volume):
     with connection:
         with connection.cursor() as cursor:
-            db_command = BASE_QUERY_ADD_ROW_4H.format(table_name)    
+            db_command = BASE_QUERY_ADD_ROW_8H.format(table_name)    
             #print(db_command)
             cursor.execute(db_command, (time, open, high, low, close, volume))
     return
@@ -306,18 +282,18 @@ def add_row_table_trades(table_name, time, close, signal_long, signal_close, sig
     with connection:
         with connection.cursor() as cursor:
             #print('Add row: ',table_name, time) 
-            if table_name.lower() == 'f_trend_4h_trades':
-              db_command = ADD_ROW_4H_TRADES                                   
+            if table_name.lower() == 'er_trades':
+              db_command = ADD_ROW_8H_TRADES                                   
             else:
-              db_command = BASE_QUERY_ADD_ROW_4H_TRADES.format(table_name)             
+              db_command = BASE_QUERY_ADD_ROW_8H_TRADES.format(table_name)             
             #print(db_command)
             cursor.execute(db_command, (time, close, signal_long, signal_close, signal_short))
     return
   
 @anvil.server.callable
-def add_df_matrix_4h(df, table_name):
+def add_df_matrix_8h(df, table_name):
     for d in df.to_dict(orient="records"):
-      add_row_table_4h(table_name, d['time'], d['open'], d['high'], d['low'], d['close'], d['volume'])
+      add_row_table_8h(table_name, d['time'], d['open'], d['high'], d['low'], d['close'], d['volume'])
     return
 
   
@@ -393,8 +369,8 @@ def store_table(file, table_name_in, asset):
     df = prepare_store_table(file, table_name) # Perform all required reformattings and adaptations
     #delete_table(table_name)
        
-    #if table_name.lower() == 'f_trend_4h_trades':
-    if 'f_trend_4h_trades' in table_name.lower():      
+    #if table_name.lower() == 'er_trades':
+    if 'er_trades' in table_name.lower():      
       for d in df.to_dict(orient="records"):
         if d['time'] > last_date: # Only update if newer than last date in database    
           add_row_table_trades(table_name, d['time'], d['close'], d['signal_long'], d['signal_close'], d['signal_short'])
@@ -438,7 +414,7 @@ def store_price_table(file, table_name):
 
     for d in df.to_dict(orient="records"):
       if d['time'] > last_date: # Only update if newer than last date in database    
-        add_row_table_4h(table_name, d['time'], d['open'], d['high'], d['low'], d['close'], d['volume'])
+        add_row_table_8h(table_name, d['time'], d['open'], d['high'], d['low'], d['close'], d['volume'])
         print('row added: ', table_name, d['time'])             
     return 
 

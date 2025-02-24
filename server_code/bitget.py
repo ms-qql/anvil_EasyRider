@@ -204,8 +204,8 @@ class trade_bitget():
           limit_price = 0.0
           trade_direction = 'Buy' if row['trade_direction'] == 'long' else 'Sell'
           print(f"Execute Trade {user}: Market order {row['trade_direction']} {row['asset']} at current position of {row['current_pos']:.4f} and target position of {row['target_pos']:.4f} with Quantity: {batch_size}.")
-          order_response = self.execute_trade_bitget(user= user, symbol=row['asset'], orderType='Market', side=trade_direction, orderQty=batch_size)
-          #order_response = 'Test - Bitget'
+          #order_response = self.execute_trade_bitget(user= user, symbol=row['asset'], orderType='Market', side=trade_direction, orderQty=batch_size)
+          order_response = 'Test - Bitget'
           print('Execute Bitget Order', row['asset'], order_response)      
         else:
           print('Error: Wrong exchance or no market order!')

@@ -52,7 +52,7 @@ def trigger_close_trade(exchange_list, asset, user, direction):
   create_close_trade_signal(exchange_list, asset, user, direction)
   datatable.update_user_trade_status_table_asset(user, 0, asset)       
   auto_execute_orders(exchange_list, user) 
-  datatable.delete_tradeexecution_table()
+  #datatable.delete_tradeexecution_table()
   return
 
 def trigger_open_trade(exchange_list, asset, user, direction):
@@ -63,7 +63,7 @@ def trigger_open_trade(exchange_list, asset, user, direction):
   print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
   create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
   auto_execute_orders(exchange_list, user) 
-  datatable.delete_tradeexecution_table() 
+  #datatable.delete_tradeexecution_table() 
   if direction == 'short':
     datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  
   else:
@@ -79,7 +79,7 @@ def trigger_take_profit(exchange_list, asset, user, direction):
   print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
   create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
   auto_execute_orders(exchange_list, user) 
-  datatable.delete_tradeexecution_table() 
+  #datatable.delete_tradeexecution_table() 
   if direction == 'short':
     datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  
   else:

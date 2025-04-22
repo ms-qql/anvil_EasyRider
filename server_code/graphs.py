@@ -41,13 +41,15 @@ def hlc3(df):
 def update_price_chart(table_name, start_date):  
   #print('Price Chart!')
   #start_date = '2017-01-01' # matrix_bot.get_start_date() #'2023-01-01'
-  df = database.read_df_ftrend_price_table(table_name, start_date)
+  #df = database.read_df_ftrend_price_table(table_name, start_date)
+  df = database.read_df_er_price_table(table_name, start_date)  
+  print(df.tail(3))
   
-  #x_axis = df['time']
-  x_axis = df.index
+  x_axis = df['time']
+  #x_axis = df.index
   y_axis_price = df['close']
-  y_axis_signal_long = df['signal_long'] * df['close']
-  y_axis_signal_close = df['signal_close'] * df['close']  
+  #y_axis_signal_long = df['signal_long'] * df['close']
+  #y_axis_signal_close = df['signal_close'] * df['close']  
 
   fig = go.Figure(go.Scatter(
           x = x_axis, 
@@ -55,7 +57,7 @@ def update_price_chart(table_name, start_date):
           mode = 'lines',
           name = 'Price'))
 
-  fig.add_trace(go.Scatter(
+  """fig.add_trace(go.Scatter(
           x = x_axis, 
           y = y_axis_signal_close,
           mode = 'markers',
@@ -66,7 +68,7 @@ def update_price_chart(table_name, start_date):
           y = y_axis_signal_long,
           mode = 'markers',
           marker=dict(size=8, color='green',symbol='cross'),    
-          name = 'Bottoms'))
+          name = 'Bottoms')) """
             
   fig.update_layout(
       title = charttitle_price,

@@ -232,6 +232,28 @@ def remove_duplicate_times(df):
   df['time_in'] = df['time_in'].dt.strftime('%Y-%m-%d %H:%M')  
   return df
 
+def read_df_er_price_table(table_name, start_date):
+  if table_name == 'btc_8h':
+    df = read_df_table(name='btc_8h', start_date = start_date, ts='8H')
+    #print('DF BTC_8h: ', df)
+    #df_trades = read_df_table(name='er_trades', start_date = start_date, ts='8H')  
+    #print('DF BTC_Trades: ', df_trades)    
+  """if table_name == 'eth_8h':
+    df = read_df_table(name='eth_8h', start_date = start_date, ts='8H')
+    #print('DF ETH_8h: ', df)
+    df_trades = read_df_table(name='er_trades_eth', start_date = start_date, ts='8H')      
+  #df = pd.merge(df, df_trades[['signal_long','signal_close']] ,on='time', how='outer') # merge with original matrix dataframes to get only overlap with okx data  , how='outer """
+  df = df.reset_index()
+  df['time'] = df['time'].dt.strftime('%Y-%m-%d %H:%M')  
+  df.replace(0, np.nan, inplace=True)
+  print('DF Merged: ', df, df.info())
+
+  #filt_long = df['signal_long'] == 1
+  #df_long = df.loc[filt_long]
+  #print('DF Long: ', df_long)
+  return df
+  
+  
 def read_df_ftrend_price_table(table_name, start_date):
   print('Read DF: ', table_name)
   table_name = table_name.lower()
@@ -249,18 +271,18 @@ def read_df_ftrend_price_table(table_name, start_date):
 
   
   #print('DF Trades: ', table_name, df_trades)  
-  df = pd.merge(df, df_trades[['signal_long','signal_close']] ,on='time', how='outer') # merge with original matrix dataframes to get only overlap with okx data  , how='outer
+  #df = pd.merge(df, df_trades[['signal_long','signal_close']] ,on='time', how='outer') # merge with original matrix dataframes to get only overlap with okx data  , how='outer
   df.replace(0, np.nan, inplace=True)
   df = remove_duplicate_times(df)
   #print('DF Merged: ', df)
 
-  filt_long = df['signal_long'] == 1
-  df_long = df.loc[filt_long]
+  #filt_long = df['signal_long'] == 1
+  #df_long = df.loc[filt_long]
   #print('DF Long: ', df_long)
   
-  filt_signal = (df['signal_long'] == 1) | (df['signal_close'] == 1)
-  df_signal = df.loc[filt_signal]
-  print('DF Signals: ', df_signal)
+  #filt_signal = (df['signal_long'] == 1) | (df['signal_close'] == 1)
+  #df_signal = df.loc[filt_signal]
+  #print('DF Signals: ', df_signal)
   return df
 
 # ----------------------------- Update tables -------------------------------------------------------------
